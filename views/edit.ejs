@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Lost and Found Item</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container container-form">
+        <h1>Edit Item Report</h1>
+        <p>Update the details of your pending report.</p>
+
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } %>
+
+        <form action="/items/<%= item.id %>/edit" method="POST" enctype="multipart/form-data">
+            <label for="item_name">Item Name</label>
+            <input
+                type="text"
+                id="item_name"
+                name="item_name"
+                maxlength="150"
+                value="<%= item.item_name %>"
+                required
+            >
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description" required><%= item.description %></textarea>
+
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+                <% ['Electronics', 'Documents', 'Clothing', 'Accessories', 'School Supplies', 'Others'].forEach(category => { %>
+                    <option
+                        value="<%= category %>"
+                        <%= item.category === category ? 'selected' : '' %>
+                    ><%= category %></option>
+                <% }) %>
+            </select>
+
+            <label for="location">Location</label>
+            <input
+                type="text"
+                id="location"
+                name="location"
+                maxlength="150"
+                value="<%= item.location %>"
+                required
+            >
+
+            <label for="date_lost_or_found">Date Lost or Found</label>
+            <input
+                type="date"
+                id="date_lost_or_found"
+                name="date_lost_or_found"
+                value="<%= item.date_lost_or_found instanceof Date ? item.date_lost_or_found.toISOString().slice(0, 10) : String(item.date_lost_or_found).slice(0, 10) %>"
+                required
+            >
+
+            <label for="report_type">Report Type</label>
+            <select id="report_type" name="report_type" required>
+                <option value="Lost" <%= item.report_type === 'Lost' ? 'selected' : '' %>>Lost</option>
+                <option value="Found" <%= item.report_type === 'Found' ? 'selected' : '' %>>Found</option>
+            </select>
+
+            <label for="item_image">Item Photo</label>
+            <% if (item.image_path) { %>
+                <div style="margin-top: 8px;">
+                    <img src="<%= item.image_path %>" alt="<%= item.item_name %>" style="width: 100%; height: 220px; padding: 6px; background: #f8fafc; border-radius: 8px; border: 1px solid #dbe3ee; object-fit: contain;">
+                </div>
+                <p class="hint">Upload a new photo to replace the current one.</p>
+            <% } %>
+            <input type="file" id="item_image" name="item_image" accept="image/*">
+            <p class="hint">Optional. JPG, PNG, GIF, or WebP up to 5MB.</p>
+
+            <div class="item-actions" style="border-top: none; padding-top: 6px;">
+                <button type="submit">Save Changes</button>
+                <a class="back" href="/items">Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

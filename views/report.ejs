@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an Item | Campus Lost and Found</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container container-form">
+        <h1>Report a Lost or Found Item</h1>
+
+        <% if (error) { %>
+            <p class="message"><%= error %></p>
+        <% } %>
+
+        <form action="/report" method="POST" enctype="multipart/form-data">
+            <label for="item_name">Item Name</label>
+            <input type="text" id="item_name" name="item_name" required maxlength="150">
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description" required rows="4"></textarea>
+
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+                <option value="">Select category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Documents">Documents</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Accessories">Accessories</option>
+                <option value="School Supplies">School Supplies</option>
+                <option value="Others">Others</option>
+            </select>
+
+            <label for="location">Location</label>
+            <input type="text" id="location" name="location" required maxlength="150">
+
+            <label for="date_lost_or_found">Date Lost or Found</label>
+            <input type="date" id="date_lost_or_found" name="date_lost_or_found" required>
+
+            <label for="report_type">Report Type</label>
+            <select id="report_type" name="report_type" required>
+                <option value="">Select report type</option>
+                <option value="Lost">Lost Item</option>
+                <option value="Found">Found Item</option>
+            </select>
+
+            <label for="item_image">Item Photo</label>
+            <input type="file" id="item_image" name="item_image" accept="image/*">
+            <p class="hint">Optional. JPG, PNG, GIF, or WebP up to 5MB.</p>
+
+            <button type="submit" class="btn-full">Submit Report</button>
+        </form>
+
+        <div class="auth-footer">
+            <p><a href="/dashboard">Back to Dashboard</a> &middot; <a href="/items">View All Reports</a></p>
+        </div>
+    </div>
+</body>
+</html>

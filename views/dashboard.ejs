@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CampusFind</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%
+        const initial = String(user.name || 'U').trim().charAt(0).toUpperCase() || 'U';
+    %>
+
+    <header class="cf-header">
+        <div class="cf-header-inner">
+            <a href="/" class="cf-brand">
+                <span class="cf-brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"></path>
+                        <circle cx="12" cy="10" r="2.4"></circle>
+                    </svg>
+                </span>
+                <span>CampusFind</span>
+            </a>
+
+            <nav class="cf-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+                <a href="/items">Browse</a>
+                <a href="/dashboard" class="is-active">Dashboard</a>
+                <% if (user.role === 'user') { %>
+                    <a href="/claims">My Claims</a>
+                <% } %>
+                <% if (user.role === 'admin') { %>
+                    <a href="/admin">Admin</a>
+                <% } %>
+                <a href="/report" class="cf-cta">+ Report</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container dashboard-shell">
+        <div class="dashboard-top-bar">
+            <div>
+                <p class="dashboard-eyebrow">Campus Lost and Found</p>
+                <h1>Dashboard</h1>
+                <p class="dashboard-subtitle">Welcome back, <strong><%= user.name %></strong>. Manage reports and track activity here.</p>
+            </div>
+
+            <div class="profile-card" aria-label="Account details">
+                <span class="profile-avatar" aria-hidden="true"><%= initial %></span>
+                <div class="profile-details">
+                    <span class="profile-name"><%= user.name %></span>
+                    <span class="profile-sub">
+                        <span><%= user.email %></span>
+                        <span class="role-badge"><%= user.role %></span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <section class="stat-banner" aria-label="Item summary">
+            <div class="stat-left">
+                <span class="stat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+                        <path d="m3.3 7 8.7 5 8.7-5"></path>
+                        <path d="M12 22V12"></path>
+                    </svg>
+                </span>
+                <div>
+                    <p class="stat-label">Total Item Reports</p>
+                    <h2 class="stat-value"><%= totalItems %></h2>
+                </div>
+            </div>
+            <a href="/items" class="btn">Browse All Reports</a>
+        </section>
+
+        <p class="dashboard-section-title">Quick Actions</p>
+        <div class="dashboard-grid-3">
+            <% if (user.role === 'admin') { %>
+                <a href="/admin" class="action-card action-card-admin">
+                    <div>
+                        <div class="action-card-top">
+                            <span class="action-card-title">Admin Dashboard</span>
+                            <span class="action-card-arrow" aria-hidden="true">&rarr;</span>
+                        </div>
+                        <p class="action-card-desc">Review pending reports, ownership claims, and returned items.</p>
+                    </div>
+                </a>
+            <% } %>
+
+            <a href="/report" class="action-card">
+                <div>
+                    <div class="action-card-top">
+                        <span class="action-card-title">+ Report an Item</span>
+                        <span class="action-card-arrow" aria-hidden="true">&rarr;</span>
+                    </div>
+                    <p class="action-card-desc">Submit details and an optional photo for a lost or found item.</p>
+                </div>
+            </a>
+
+            <a href="/items" class="action-card">
+                <div>
+                    <div class="action-card-top">
+                        <span class="action-card-title">View All Reports</span>
+                        <span class="action-card-arrow" aria-hidden="true">&rarr;</span>
+                    </div>
+                    <p class="action-card-desc">Search, filter by type or status, and manage your pending reports.</p>
+                </div>
+            </a>
+
+            <% if (user.role === 'user') { %>
+                <a href="/claims" class="action-card">
+                    <div>
+                        <div class="action-card-top">
+                            <span class="action-card-title">My Claims</span>
+                            <span class="action-card-arrow" aria-hidden="true">&rarr;</span>
+                        </div>
+                        <p class="action-card-desc">Check the review status of your submitted ownership claims.</p>
+                    </div>
+                </a>
+            <% } %>
+        </div>
+
+        <footer class="dashboard-footer">
+            <p style="margin: 0; font-size: 0.875rem;">This is your protected dashboard.</p>
+            <form action="/logout" method="POST" style="margin: 0;">
+                <button type="submit" class="btn-secondary">Logout</button>
+            </form>
+        </footer>
+    </div>
+</body>
+</html>
