@@ -1,0 +1,17 @@
+
+ RUN  v5.1.2 C:/Users/Lawrence Valenzuela/OneDrive/Documents/campus-lost-found
+
+stdout | tests/routes.test.js
+Connected to MySQL!
+
+stdout | tests/routes.test.js
+Connected to MySQL!
+
+ ✓ tests/routes.test.js (10 tests) 444ms
+ ✓ tests/validation.test.js (13 tests) 7ms
+
+ Test Files  2 passed (2)
+      Tests  23 passed (23)
+   Start at  13:52:48
+   Duration  1.77s (import 49%, tests 43%, transform 5%, worker 3%)
+
