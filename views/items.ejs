@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -44,6 +45,63 @@
             <a href="/dashboard">Dashboard</a>
             <a href="/claims">My Claims</a>
         </nav>
+=======
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/claim.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Reports | Campus Lost and Found</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+            padding: 25px;
+        }
+        .container {
+            max-width: 950px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        .item {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        h1, h2 { color: #234b76; }
+        a { color: #234b76; }
+        input, select, button {
+            padding: 10px;
+            margin: 5px 3px 5px 0;
+        }
+        button {
+            background: #234b76;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .filters { margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Lost and Found Item Reports</h1>
+
+        <p>Logged in as: <strong><%= user.name %></strong></p>
+
+        <p>
+            <a href="/report">+ Report an Item</a> |
+            <a href="/dashboard">Dashboard</a> |
+            <a href="/claims">My Claims</a>
+        </p>
+>>>>>>> 7b73c28fa90387521735949eff8a3bcc313792c6
 
         <% if (claimError) { %>
             <div class="claim-alert claim-alert-error" role="alert"><%= claimError %></div>
@@ -54,6 +112,7 @@
         </p>
 
         <form action="/items" method="GET" class="filters">
+<<<<<<< HEAD
             <div class="filter-group">
                 <label for="q">Search items</label>
                 <input
@@ -93,6 +152,37 @@
             <div class="item">
                 <p>No matching item reports found.</p>
             </div>
+=======
+            <label for="q">Search items:</label><br>
+            <input
+                type="text"
+                id="q"
+                name="q"
+                placeholder="Name, description, category, location"
+                value="<%= search || '' %>"
+            >
+
+            <select name="type">
+                <option value="">All Types</option>
+                <option value="Lost" <%= selectedType === 'Lost' ? 'selected' : '' %>>Lost</option>
+                <option value="Found" <%= selectedType === 'Found' ? 'selected' : '' %>>Found</option>
+            </select>
+
+            <select name="status">
+                <option value="">All Statuses</option>
+                <option value="Pending" <%= selectedStatus === 'Pending' ? 'selected' : '' %>>Pending</option>
+                <option value="Approved" <%= selectedStatus === 'Approved' ? 'selected' : '' %>>Approved</option>
+                <option value="Claimed" <%= selectedStatus === 'Claimed' ? 'selected' : '' %>>Claimed</option>
+                <option value="Returned" <%= selectedStatus === 'Returned' ? 'selected' : '' %>>Returned</option>
+            </select>
+
+            <button type="submit">Search / Filter</button>
+            <a href="/items">Clear</a>
+        </form>
+
+        <% if (items.length === 0) { %>
+            <p>No matching item reports found.</p>
+>>>>>>> 7b73c28fa90387521735949eff8a3bcc313792c6
         <% } %>
 
         <% items.forEach(item => { %>
@@ -150,8 +240,17 @@
                         <% } %>
                     <% } %>
                 </div>
+<<<<<<< HEAD
+=======
+
+>>>>>>> 7b73c28fa90387521735949eff8a3bcc313792c6
             </div>
         <% }) %>
     </div>
 </body>
+<<<<<<< HEAD
 </html>
+=======
+</html>
+
+>>>>>>> 7b73c28fa90387521735949eff8a3bcc313792c6

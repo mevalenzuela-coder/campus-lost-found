@@ -1,6 +1,7 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
+<<<<<<< HEAD
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Report an Item | Campus Lost and Found</title>
@@ -8,6 +9,63 @@
 </head>
 <body>
     <div class="container container-form">
+=======
+    <link rel="stylesheet" href="/css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an Item | Campus Lost and Found</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+            margin: 0;
+            padding: 30px 15px;
+        }
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        h1 { color: #234b76; }
+        label { display: block; margin-top: 15px; font-weight: 600; }
+        input, textarea, select {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 11px;
+            margin-top: 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font: inherit;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #234b76;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            font: inherit;
+            font-weight: 600;
+        }
+        button:hover {
+            background: #1e3a8a;
+        }
+        .message { color: #b42318; }
+        a { color: #234b76; }
+        .hint {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+>>>>>>> 7b73c28fa90387521735949eff8a3bcc313792c6
         <h1>Report a Lost or Found Item</h1>
 
         <% if (error) { %>
@@ -15,11 +73,22 @@
         <% } %>
 
         <form action="/report" method="POST" enctype="multipart/form-data">
+<<<<<<< HEAD
             <label for="item_name">Item Name</label>
             <input type="text" id="item_name" name="item_name" required maxlength="150">
 
             <label for="description">Description</label>
             <textarea id="description" name="description" required rows="4"></textarea>
+=======
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <label for="item_name">Item Name</label>
+            <input type="text" id="item_name" name="item_name"
+                   required maxlength="150">
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description"
+                      required rows="4"></textarea>
+>>>>>>> 7b73c28fa90387521735949eff8a3bcc313792c6
 
             <label for="category">Category</label>
             <select id="category" name="category" required>
@@ -33,10 +102,19 @@
             </select>
 
             <label for="location">Location</label>
+<<<<<<< HEAD
             <input type="text" id="location" name="location" required maxlength="150">
 
             <label for="date_lost_or_found">Date Lost or Found</label>
             <input type="date" id="date_lost_or_found" name="date_lost_or_found" required>
+=======
+            <input type="text" id="location" name="location"
+                   required maxlength="150">
+
+            <label for="date_lost_or_found">Date Lost or Found</label>
+            <input type="date" id="date_lost_or_found"
+                   name="date_lost_or_found" required>
+>>>>>>> 7b73c28fa90387521735949eff8a3bcc313792c6
 
             <label for="report_type">Report Type</label>
             <select id="report_type" name="report_type" required>
@@ -49,6 +127,7 @@
             <input type="file" id="item_image" name="item_image" accept="image/*">
             <p class="hint">Optional. JPG, PNG, GIF, or WebP up to 5MB.</p>
 
+<<<<<<< HEAD
             <button type="submit" class="btn-full">Submit Report</button>
         </form>
 
@@ -58,3 +137,13 @@
     </div>
 </body>
 </html>
+=======
+            <button type="submit">Submit Report</button>
+        </form>
+
+        <p><a href="/dashboard">Back to Dashboard</a></p>
+        <p><a href="/items">View All Reports</a></p>
+    </div>
+</body>
+</html>
+>>>>>>> 7b73c28fa90387521735949eff8a3bcc313792c6

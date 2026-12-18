@@ -1,4 +1,8 @@
 node_modules/
 .env
+<<<<<<< HEAD
+=======
+.env.test
+>>>>>>> 7b73c28fa90387521735949eff8a3bcc313792c6
 public/uploads/*
 !public/uploads/.gitkeep
