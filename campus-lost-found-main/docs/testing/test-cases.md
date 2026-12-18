@@ -61,7 +61,6 @@
 | **Steps** | 1. Open the Report page. 2. Enter the test data above. 3. Submit the report. |
 | **Expected Result** | The system saves the lost item report and displays it with Pending status. |
 | **Requirement** | FR-1 |
-| **AI** | N/A |
 | **Actual Result** | The report was successfully created and displayed with Pending status. |
 | **Result** | Pass |
 | **Evidence** | `docs/evidence/TC-01-create-report.png` |
@@ -77,7 +76,6 @@
 | **Steps** | 1. Log in using a different user's account. 2. Open `/items/7/edit`. |
 | **Expected Result** | The system prevents the user from editing another user's report and displays an appropriate error response. |
 | **Requirement** | NFR-2 |
-| **AI** | N/A |
 | **Actual Result** | The system displayed an error message stating that the item was not found, not owned by the user, or no longer pending. HTTP 404 was returned. |
 | **Result** | Pass |
 | **Evidence** | `docs/evidence/TC-04-cross-account.png` |
@@ -93,7 +91,6 @@
 | **Steps** | 1. Open the Admin page. 2. Locate Report ID 7. 3. Click the Approve button. |
 | **Expected Result** | The system changes the report status from Pending to Approved. |
 | **Requirement** | FR-4, NFR-4 |
-| **AI** | N/A |
 | **Actual Result** | The report was successfully approved and its status changed to Approved. |
 | **Result** | Pass |
 | **Evidence** | `docs/evidence/TC-05-admin-approval.png` |
@@ -109,7 +106,6 @@
 | **Steps** | 1. Log in using a regular User account. 2. Open the `/admin` page. |
 | **Expected Result** | The system denies access to the Admin page and displays an access-denied message. |
 | **Requirement** | NFR-2 |
-| **AI** | N/A |
 | **Actual Result** | The system displayed "Access denied. Admins only." |
 | **Result** | Pass |
 | **Evidence** | `docs/evidence/TC-06-non-admin-access.png` |
@@ -125,7 +121,6 @@
 | **Steps** | 1. Log in using a User account. 2. Open the Browse Items page. 3. Review the displayed item reports. |
 | **Expected Result** | The system displays the available item reports with their relevant details. |
 | **Requirement** | FR-3, NFR-3, NFR-5 |
-| **AI** | N/A |
 | **Actual Result** | The system successfully displayed the available item reports. |
 | **Result** | Pass |
 | **Evidence** | `docs/evidence/TC-07-view-all-reports.png` |
@@ -141,7 +136,6 @@
 | **Steps** | 1. Open the Browse Items page. 2. Find the approved Charger listing. 3. Click Claim. 4. Enter the proof of ownership. 5. Submit the claim. |
 | **Expected Result** | The system accepts the claim request and displays it in My Claims with Pending status. |
 | **Requirement** | FR-4, NFR-4 |
-| **AI** | N/A |
 | **Actual Result** | The claim was successfully submitted and appeared in My Claims with Pending status. |
 | **Result** | Pass |
 | **Evidence** | `docs/evidence/TC-08-claim-approved-item.png` |
@@ -157,7 +151,6 @@
 | **Steps** | 1. Open the Browse Items page. 2. Enter `Charger` in the search field. 3. Perform the search. |
 | **Expected Result** | The system displays the matching Charger item report. |
 | **Requirement** | FR-3 |
-| **AI** | N/A |
 | **Actual Result** | The system successfully displayed the matching Charger report. |
 | **Result** | Pass |
 | **Evidence** | `docs/evidence/TC-09-search-item.png` |
@@ -173,7 +166,6 @@
 | **Steps** | 1. Open the Browse Items page. 2. Enter `ZZZ-NOMATCH-12345` in the search field. 3. Perform the search. |
 | **Expected Result** | The system displays a message indicating that no matching item reports were found. |
 | **Requirement** | FR-3 |
-| **AI** | N/A |
 | **Actual Result** | The system displayed "No matching item reports found." |
 | **Result** | Pass |
 | **Evidence** | `docs/evidence/TC-10-search-no-match.png` |
@@ -189,7 +181,6 @@
 | **Steps** | 1. Open the Browse Items page. 2. Locate the Charger listing. 3. Open its details page. |
 | **Expected Result** | The system displays the correct item name, type, description, category, location, date, and status. |
 | **Requirement** | FR-2, NFR-5 |
-| **AI** | N/A |
 | **Actual Result** | The system displayed the Charger item's details correctly. |
 | **Result** | Pass |
 | **Evidence** | `docs/evidence/TC-11-view-item-details.png` |
@@ -205,7 +196,6 @@
 | **Steps** | 1. Open the user dashboard. 2. Click the Logout button. |
 | **Expected Result** | The system ends the user's session and redirects the user to the Login page. |
 | **Requirement** | NFR-2 |
-| **AI** | N/A |
 | **Actual Result** | The system successfully logged out the user and redirected to the Login page. |
 | **Result** | Pass |
 | **Evidence** | `docs/evidence/TC-12-logout.png` |
@@ -221,7 +211,6 @@
 | **Steps** | 1. Log out from the system. 2. Manually enter `/dashboard` in the browser address bar. 3. Press Enter. |
 | **Expected Result** | The system prevents access to the protected page and redirects the user to the Login page. |
 | **Requirement** | NFR-2 |
-| **AI** | N/A |
 | **Actual Result** | The system redirected the logged-out user to the Login page. |
 | **Result** | Pass |
 | **Evidence** | `docs/evidence/TC-13-protected-page-after-logout.png` |
@@ -237,7 +226,6 @@
 | **Steps** | 1. Open the Login page. 2. Leave the Email and Password fields empty. 3. Click the Login button. |
 | **Expected Result** | The system prevents submission and displays browser validation indicating that the required fields must be completed. |
 | **Requirement** | NFR-2, IR-1 |
-| **AI** | N/A |
 | **Actual Result** | The browser displayed "Please fill out this field." and prevented form submission. |
 | **Result** | Pass |
 | **Evidence** | `docs/evidence/TC-14-empty-login-fields.png` |
@@ -253,7 +241,6 @@
 | **Steps** | 1. Open the Login page. 2. Enter the registered test account email. 3. Enter the incorrect password. 4. Click Login. |
 | **Expected Result** | The system rejects the login attempt and displays an invalid email or password message. |
 | **Requirement** | NFR-2 |
-| **AI** | N/A |
 | **Actual Result** | The system displayed "Invalid email or password." and did not allow login. |
 | **Result** | Pass |
 | **Evidence** | `docs/evidence/TC-15-incorrect-password.png` |
@@ -269,7 +256,6 @@
 | **Steps** | 1. Open the Registration page. 2. Leave all required fields empty. 3. Click the Register button. |
 | **Expected Result** | The system prevents submission and displays browser validation indicating that the required fields must be completed. |
 | **Requirement** | IR-1, NFR-2 |
-| **AI** | N/A |
 | **Actual Result** | The browser displayed "Please fill out this field." and prevented form submission. |
 | **Result** | Pass |
 | **Evidence** | `docs/evidence/TC-16-empty-registration-fields.png` |
@@ -285,7 +271,6 @@
 | **Steps** | 1. Open the Registration page. 2. Enter the existing email address. 3. Enter the password. 4. Submit the registration form. |
 | **Expected Result** | The system rejects the registration and displays a message indicating that the email is already registered. |
 | **Requirement** | NFR-2 |
-| **AI** | N/A |
 | **Actual Result** | The system displayed "This email is already registered." |
 | **Result** | Pass |
 | **Evidence** | `docs/evidence/TC-17-existing-email.png` |
@@ -301,7 +286,6 @@
 | **Steps** | 1. Open the Report Item page. 2. Enter 150 characters in the Item Name field. 3. Attempt to enter a 151st character. |
 | **Expected Result** | The Item Name field accepts up to 150 characters and prevents additional characters. |
 | **Requirement** | FR-1 |
-| **AI** | N/A |
 | **Actual Result** | The field accepted 150 characters and prevented the 151st character. |
 | **Result** | Pass |
 | **Evidence** | `docs/evidence/TC-18-item-name-boundary.png` |
@@ -317,7 +301,6 @@
 | **Steps** | 1. Open the Login page. 2. Press Tab to navigate through the form fields. 3. Continue pressing Tab until the Login button is reached. |
 | **Expected Result** | The Email field, Password field, and Login button can be accessed using the Tab key without using a mouse. |
 | **Requirement** | IR-2 |
-| **AI** | N/A |
 | **Actual Result** | The user successfully navigated through the Email field, Password field, and Login button using the Tab key. |
 | **Result** | Pass |
 | **Evidence** | `docs/evidence/TC-19-keyboard-navigation.png` |
