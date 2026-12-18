@@ -1,4 +1,5 @@
-﻿﻿<!DOCTYPE html>
+﻿﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -12,7 +13,8 @@
         <div class="cf-header-inner">
             <a href="/" class="cf-brand">
                 <span class="cf-brand-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"></path>
                         <circle cx="12" cy="10" r="2.4"></circle>
                     </svg>
@@ -24,12 +26,15 @@
                 <a href="/">Home</a>
                 <a href="/items" class="is-active">Browse</a>
                 <a href="/dashboard">Dashboard</a>
+
                 <% if (user.role === 'user') { %>
                     <a href="/claims">My Claims</a>
                 <% } %>
+
                 <% if (user.role === 'admin') { %>
                     <a href="/admin">Admin</a>
                 <% } %>
+
                 <a href="/report" class="cf-cta">+ Report</a>
             </nav>
         </div>
@@ -46,13 +51,17 @@
         </nav>
 
         <% if (claimError) { %>
-            <div class="claim-alert claim-alert-error" role="alert"><%= claimError %></div>
+            <div class="claim-alert claim-alert-error" role="alert">
+                <%= claimError %>
+            </div>
         <% } %>
 
         <p class="claim-help">
-            Found items can be claimed once an admin approves the report. You cannot claim an item you reported yourself.
+            Found items can be claimed once an admin approves the report.
+            You cannot claim an item you reported yourself.
         </p>
 
+        <!-- Search and Filter -->
         <form action="/items" method="GET" class="filters">
             <div class="filter-group">
                 <label for="q">Search items</label>
@@ -89,99 +98,116 @@
             <a href="/items" class="btn-clear">Clear</a>
         </form>
 
-        <% if (items.length === 0) { %>
+        <!-- Item Reports -->
+        <% if (!items || items.length === 0) { %>
             <div class="item">
                 <p>No matching item reports found.</p>
             </div>
-            <label for="q">Search items:</label><br>
-            <input
-                type="text"
-                id="q"
-                name="q"
-                placeholder="Name, description, category, location"
-                value="<%= search || '' %>"
-            >
+        <% } else { %>
 
-            <select name="type">
-                <option value="">All Types</option>
-                <option value="Lost" <%= selectedType === 'Lost' ? 'selected' : '' %>>Lost</option>
-                <option value="Found" <%= selectedType === 'Found' ? 'selected' : '' %>>Found</option>
-            </select>
+            <% items.forEach(item => { %>
+                <div class="item">
+                    <h2><%= item.item_name %></h2>
 
-            <select name="status">
-                <option value="">All Statuses</option>
-                <option value="Pending" <%= selectedStatus === 'Pending' ? 'selected' : '' %>>Pending</option>
-                <option value="Approved" <%= selectedStatus === 'Approved' ? 'selected' : '' %>>Approved</option>
-                <option value="Claimed" <%= selectedStatus === 'Claimed' ? 'selected' : '' %>>Claimed</option>
-                <option value="Returned" <%= selectedStatus === 'Returned' ? 'selected' : '' %>>Returned</option>
-            </select>
+                    <%- include('partials/item-image', { item: item }) %>
 
-            <button type="submit">Search / Filter</button>
-            <a href="/items">Clear</a>
-        </form>
+                    <p>
+                        <strong>Type:</strong>
+                        <span class="claim-status claim-status-<%= item.report_type.toLowerCase() %>">
+                            <%= item.report_type %>
+                        </span>
+                    </p>
 
-        <% if (items.length === 0) { %>
-            <p>No matching item reports found.</p>
+                    <p><strong>Description:</strong> <%= item.description %></p>
+                    <p><strong>Category:</strong> <%= item.category %></p>
+                    <p><strong>Location:</strong> <%= item.location %></p>
+
+                    <p>
+                        <strong>Date:</strong>
+                        <%= String(item.date_lost_or_found).slice(0, 10) %>
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        <span class="claim-status claim-status-<%= item.status.toLowerCase() %>">
+                            <%= item.status %>
+                        </span>
+                    </p>
+
+                    <p><strong>Reported by:</strong> <%= item.reporter_name %></p>
+
+                    <% const claimState = myClaimStatuses ? myClaimStatuses[item.id] : null; %>
+
+                    <div class="item-actions">
+
+                        <!-- Edit and Delete -->
+                        <% if (Number(user.id) === Number(item.user_id) && item.status === 'Pending') { %>
+
+                            <a href="/items/<%= item.id %>/edit" class="edit-button">
+                                Edit Item
+                            </a>
+
+                            <form action="/items/<%= item.id %>/delete"
+                                  method="POST"
+                                  onsubmit="return confirm('Are you sure you want to delete this report?');">
+
+                                <button type="submit" class="delete-button">
+                                    Delete Item
+                                </button>
+                            </form>
+
+                        <% } %>
+
+                        <!-- Claim Functionality -->
+                        <% if (item.report_type === 'Found' && user.role === 'user') { %>
+
+                            <% if (Number(user.id) === Number(item.user_id)) { %>
+
+                                <span class="claim-status claim-status-cancelled"
+                                      title="You cannot claim an item you reported yourself.">
+                                    Your report
+                                </span>
+
+                            <% } else if (claimState === 'Pending') { %>
+
+                                <a href="/claims" class="claim-pending">
+                                    Claim Pending
+                                </a>
+
+                            <% } else if (claimState === 'Approved') { %>
+
+                                <span class="claim-status claim-status-approved">
+                                    Claim Approved
+                                </span>
+
+                            <% } else if (item.status === 'Approved') { %>
+
+                                <a href="/items/<%= item.id %>/claim" class="claim-button">
+                                    Claim Item
+                                </a>
+
+                            <% } else if (item.status === 'Pending') { %>
+
+                                <span class="claim-status claim-status-pending">
+                                    Claim after approval
+                                </span>
+
+                            <% } else { %>
+
+                                <span class="claim-status claim-status-<%= item.status.toLowerCase() %>">
+                                    Claim unavailable
+                                </span>
+
+                            <% } %>
+
+                        <% } %>
+
+                    </div>
+                </div>
+            <% }); %>
+
         <% } %>
 
-        <% items.forEach(item => { %>
-            <div class="item">
-                <h2><%= item.item_name %></h2>
-                <%- include('partials/item-image', { item: item }) %>
-                <p>
-                    <strong>Type:</strong>
-                    <span class="claim-status claim-status-<%= item.report_type.toLowerCase() %>"><%= item.report_type %></span>
-                </p>
-                <p><strong>Description:</strong> <%= item.description %></p>
-                <p><strong>Category:</strong> <%= item.category %></p>
-                <p><strong>Location:</strong> <%= item.location %></p>
-                <p><strong>Date:</strong>
-                    <%= String(item.date_lost_or_found).slice(0, 10) %>
-                </p>
-                <p>
-                    <strong>Status:</strong>
-                    <span class="claim-status claim-status-<%= item.status.toLowerCase() %>"><%= item.status %></span>
-                </p>
-                <p><strong>Reported by:</strong> <%= item.reporter_name %></p>
-                <% const claimState = myClaimStatuses ? myClaimStatuses[item.id] : null; %>
-
-                <div class="item-actions">
-                    <% if (Number(user.id) === Number(item.user_id) && item.status === 'Pending') { %>
-                        <a href="/items/<%= item.id %>/edit" class="edit-button">
-                            Edit Item
-                        </a>
-
-                        <form action="/items/<%= item.id %>/delete" method="POST"
-                              onsubmit="return confirm('Are you sure you want to delete this report?');">
-                            <button type="submit" class="delete-button">
-                                Delete Item
-                            </button>
-                        </form>
-                    <% } %>
-
-                    <% if (item.report_type === 'Found' && user.role === 'user') { %>
-                        <% if (Number(user.id) === Number(item.user_id)) { %>
-                            <span class="claim-status claim-status-cancelled" title="You cannot claim an item you reported yourself.">
-                                Your report
-                            </span>
-                        <% } else if (claimState === 'Pending') { %>
-                            <a href="/claims" class="claim-pending">Claim Pending</a>
-                        <% } else if (claimState === 'Approved') { %>
-                            <span class="claim-status claim-status-approved">Claim Approved</span>
-                        <% } else if (item.status === 'Approved') { %>
-                            <a href="/items/<%= item.id %>/claim" class="claim-button">Claim Item</a>
-                        <% } else if (item.status === 'Pending') { %>
-                            <span class="claim-status claim-status-pending">Claim after approval</span>
-                        <% } else { %>
-                            <span class="claim-status claim-status-<%= item.status.toLowerCase() %>">
-                                Claim unavailable
-                            </span>
-                        <% } %>
-                    <% } %>
-                </div>
-
-            </div>
-        <% }) %>
     </div>
 </body>
 </html>
