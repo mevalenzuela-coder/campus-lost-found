@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
@@ -47,7 +46,6 @@
 }
 
 *, *::before, *::after {
-=======
 
 /* Campus Lost and Found System */
 
@@ -66,13 +64,11 @@
 }
 
 * {
->>>>>>> 7b73c28fa90387521735949eff8a3bcc313792c6
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-<<<<<<< HEAD
     padding: 32px 20px;
     font-family: var(--font-sans);
     background-color: var(--bg-canvas);
@@ -239,7 +235,6 @@ input[type="file"] {
     background: var(--bg-subtle);
     border-style: dashed;
     cursor: pointer;
-=======
     font-family: "Segoe UI", Arial, sans-serif;
     background: var(--background);
     color: var(--text);
@@ -330,7 +325,6 @@ input, select, textarea {
 input:focus, select:focus, textarea:focus {
     outline: 2px solid #93c5fd;
     border-color: var(--accent);
->>>>>>> 7b73c28fa90387521735949eff8a3bcc313792c6
 }
 
 textarea {
@@ -338,7 +332,6 @@ textarea {
     resize: vertical;
 }
 
-<<<<<<< HEAD
 .hint {
     color: var(--text-muted);
     font-size: 0.82rem;
@@ -1073,7 +1066,6 @@ body {
         padding: 22px 18px;
     }
 }
-=======
 button, .btn {
     display: inline-block;
     padding: 11px 18px;
@@ -1168,4 +1160,3 @@ footer {
         white-space: nowrap;
     }
 }
->>>>>>> 7b73c28fa90387521735949eff8a3bcc313792c6

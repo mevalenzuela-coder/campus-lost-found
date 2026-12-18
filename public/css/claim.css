@@ -554,11 +554,6 @@
     }
 }
 
-/* ============================================================
-   Claim item page
-   Scoped under .claim-item-page so the other claim screens keep
-   their existing layout.
-   ============================================================ */
 
 body.claim-item-page {
     background: #fbfcfd;

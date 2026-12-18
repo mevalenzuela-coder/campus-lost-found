@@ -4,13 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-<<<<<<< HEAD
     "test": "echo \"Error: no test specified\" && exit 1"
-=======
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "start": "node server.js"
->>>>>>> 7b73c28fa90387521735949eff8a3bcc313792c6
   },
   "keywords": [],
   "author": "",
@@ -18,22 +12,11 @@
   "type": "commonjs",
   "dependencies": {
     "bcrypt": "^6.0.0",
-<<<<<<< HEAD
     "dotenv": "^18.0.7",
-=======
->>>>>>> 7b73c28fa90387521735949eff8a3bcc313792c6
     "ejs": "^7.0.1",
     "express": "^5.3.0",
     "express-session": "^1.19.0",
     "multer": "^2.0.2",
     "mysql2": "^3.24.6"
-<<<<<<< HEAD
-=======
-  },
-  "devDependencies": {
-    "dotenv": "^18.0.10",
-    "supertest": "^7.3.2",
-    "vitest": "^5.1.2"
->>>>>>> 7b73c28fa90387521735949eff8a3bcc313792c6
   }
 }

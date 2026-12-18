@@ -1,10 +1,7 @@
 
 require('dotenv').config();
 
-<<<<<<< HEAD
-=======
 const crypto = require('node:crypto');
->>>>>>> 7b73c28fa90387521735949eff8a3bcc313792c6
 const express = require('express');
 const session = require('express-session');
 const db = require('./config/db');
@@ -65,29 +62,6 @@ app.use(session({
     }
 }));
 
-<<<<<<< HEAD
-=======
-// CSRF token generator (ipapasa sa lahat ng EJS views)
-app.use((req, res, next) => {
-  if (!req.session.csrfToken) {
-    req.session.csrfToken = crypto.randomBytes(32).toString('hex');
-  }
-  res.locals.csrfToken = req.session.csrfToken;
-  next();
-});
-
-// CSRF token verifier para sa lahat ng POST requests
-app.use((req, res, next) => {
-  if (req.method === 'POST') {
-    const token = req.body?._csrf;
-    if (!token || token !== req.session.csrfToken) {
-      return res.status(403).send('Invalid or missing CSRF token.');
-    }
-  }
-  next();
-});
-
->>>>>>> 7b73c28fa90387521735949eff8a3bcc313792c6
 app.get('/', (req, res) => {
     const statsSql = `
         SELECT
@@ -247,15 +221,9 @@ function requireAdmin(req, res, next) {
         return res.redirect('/login');
     }
 
-<<<<<<< HEAD
-    if (req.session.user.role !== 'admin') {
-        return res.status(403).send('Access denied. Admins only.');
-    }
-=======
      if (req.session.user.role !== 'admin') {
          return res.status(403).send('Access denied. Admins only.');
      }
->>>>>>> 7b73c28fa90387521735949eff8a3bcc313792c6
 
     next();
 }
@@ -1406,12 +1374,6 @@ app.post('/register', async (req, res) => {
     }
 });
 
-<<<<<<< HEAD
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
-});
-=======
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
 module.exports = app;
->>>>>>> 7b73c28fa90387521735949eff8a3bcc313792c6
