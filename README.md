@@ -7,9 +7,15 @@ The Campus Lost and Found System is a web-based application developed to help st
 ## Team Members
 
 - Allysa Villanueva
-- Edith Armillo
+- [Edith Armillo](https://github.com/edarmillo-hub)
 - Aljanmar Sacdal
-- Melchor Jr. Valenzuela
+- [Melchor Jr. Valenzuela](https://github.com/mevalenzuela-coder)
+
+## GitHub Contributions
+
+- [Melchor Jr. Valenzuela (@mevalenzuela-coder)](https://github.com/mevalenzuela-coder)
+- [Edith Armillo (@edarmillo-hub)](https://github.com/edarmillo-hub)
+- [View all repository contributors](https://github.com/mevalenzuela-coder/campus-lost-found/graphs/contributors)
 
 ## Features
 
