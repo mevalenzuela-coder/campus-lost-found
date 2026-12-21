@@ -20,11 +20,6 @@ Organized dashboard information and improved the presentation of its sections. |
 | R4-02 | The navigation bar should be consistent across all pages. |Improved the navigation bar and made its design consistent throughout the system. | 
 | R3-03 | The homepage needs a more attractive and organized design. | Improved the homepage layout, spacing, and visual appearance. | 
 
-
-## Conclusion
-
-The improvements made in Round 2 addressed the feedback gathered during Round 1. These changes helped improve the organization, consistency, and overall appearance of the Campus Lost and Found System.
-
 Step 2
 
 Critique ID	|Problem	|Priority	|Suggested Fix
@@ -33,3 +28,10 @@ R1-03	|Students may access another student's request by changing the URL ID.	|Cr
 Add ownership verification.
 R1-04	|Database errors expose sensitive technical information.|Critical	|Hide technical details and show a generic error message.
 R1-05	|Request forms lack CSRF protection.	|Critical	|Implement CSRF tokens.
+
+
+
+
+## Conclusion
+
+The improvements made in Round 2 addressed the feedback gathered during Round 1. These changes helped improve the organization, consistency, and overall appearance of the Campus Lost and Found System.
