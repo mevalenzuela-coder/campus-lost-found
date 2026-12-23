@@ -49,9 +49,10 @@
                 <a href="/items">Browse Items</a>
                 <a href="/report">+ Report an Item</a>
                 <a href="/dashboard">Dashboard</a>
-                <form action="/logout" method="POST" class="claim-inline-form">
-                    <button type="submit" class="claim-link-button">Logout</button>
-                </form>
+              <form action="/logout" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button type="submit">Logout</button>
+</form>
             </nav>
         </div>
 
@@ -165,6 +166,7 @@
                         <% if (claim.status === 'Pending') { %>
                             <div class="claim-card-actions">
                                 <form action="/claims/<%= claim.id %>/cancel" method="POST" class="claim-inline-form" onsubmit="return confirm('Cancel this pending claim request?');">
+                                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                                     <button type="submit" class="claim-button claim-button-cancel">Cancel Claim</button>
                                 </form>
                             </div>

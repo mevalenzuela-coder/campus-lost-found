@@ -124,9 +124,10 @@
 
         <footer class="dashboard-footer">
             <p style="margin: 0; font-size: 0.875rem;">This is your protected dashboard.</p>
-            <form action="/logout" method="POST" style="margin: 0;">
-                <button type="submit" class="btn-secondary">Logout</button>
-            </form>
+          <form action="/logout" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button type="submit">Logout</button>
+</form>
         </footer>
     </div>
 </body>

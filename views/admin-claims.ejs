@@ -21,9 +21,10 @@
             <nav class="claim-nav" aria-label="Admin navigation">
                 <a href="/admin">Admin Dashboard</a>
                 <a href="/items">Item Reports</a>
-                <form action="/logout" method="POST" class="claim-inline-form">
-                    <button type="submit" class="claim-link-button">Logout</button>
-                </form>
+               <form action="/logout" method="POST">
+                 <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                 <button type="submit">Logout</button>
+               </form>
             </nav>
         </div>
 
@@ -123,6 +124,7 @@
                             <div class="claim-actions">
                                 <% if (claim.item_status === 'Approved') { %>
                                     <form action="/admin/claims/<%= claim.id %>/approve" method="POST" class="claim-inline-form" onsubmit="return confirm('Approve this claim? The item will be marked as Claimed.');">
+                                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                                         <input type="hidden" name="return_to" value="/admin/claims">
                                         <button type="submit" class="claim-approve">Approve Claim</button>
                                     </form>

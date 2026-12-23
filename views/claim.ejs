@@ -66,9 +66,10 @@
                         <% if (user.role === 'admin') { %>
                             <a href="/admin">Admin panel</a>
                         <% } %>
-                        <form action="/logout" method="POST" class="claim-logout-form">
-                            <button type="submit">Logout</button>
-                        </form>
+                       <form action="/logout" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button type="submit">Logout</button>
+</form>
                     </div>
                 </details>
             </div>
@@ -160,6 +161,7 @@
         </div>
 
         <form id="claim-form" action="/items/<%= item.id %>/claim" method="POST" class="claim-request">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
             <div class="claim-request-head">
                 <p class="claim-request-eyebrow">Claim request</p>
                 <h2>Tell us why this item is yours</h2>

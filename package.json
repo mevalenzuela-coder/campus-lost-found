@@ -1,15 +1,16 @@
 {
   "name": "campus-lost-found",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "description": "Campus Lost and Found System",
+  "main": "server.js",
   "type": "commonjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "vitest run"
+  },
   "dependencies": {
     "bcrypt": "^6.0.0",
     "dotenv": "^18.0.7",
@@ -17,6 +18,17 @@
     "express": "^5.3.0",
     "express-session": "^1.19.0",
     "multer": "^2.0.2",
-    "mysql2": "^3.24.6"
+    "mysql2": "^3.27.0",
+    "express-mysql-session": "^3.0.3"
+  },
+  "overrides": {
+    "mysql2": "^3.27.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "bcrypt@6.0.0": true
   }
 }

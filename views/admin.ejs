@@ -85,6 +85,7 @@
                 <p class="status">Status: <%= item.status %></p>
 
                 <form action="/admin/approve/<%= item.id %>" method="POST">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                     <button type="submit">Approve Report</button>
                 </form>
             </div>
@@ -116,12 +117,14 @@
                 <div class="claim-actions">
                     <% if (claim.item_status === 'Approved') { %>
                         <form action="/admin/claims/<%= claim.id %>/approve" method="POST" class="claim-inline-form" onsubmit="return confirm('Approve this claim? The item will be marked as Claimed.');">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                             <button type="submit" class="claim-approve">Approve Claim</button>
                         </form>
                     <% } else { %>
                         <p><em>This claim cannot be approved while the item is <%= claim.item_status.toLowerCase() %>.</em></p>
                     <% } %>
                     <form action="/admin/claims/<%= claim.id %>/reject" method="POST" class="claim-inline-form claim-reject-form">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                         <input type="text" name="admin_note" maxlength="255" placeholder="Reason for rejection (optional)" aria-label="Reason for rejection">
                         <button type="submit" class="claim-reject">Reject Claim</button>
                     </form>
@@ -150,6 +153,7 @@
                     <span class="claim-status claim-status-<%= item.status.toLowerCase() %>"><%= item.status %></span>
                 </p>
                 <form action="/admin/items/<%= item.id %>/return" method="POST" class="claim-inline-form" onsubmit="return confirm('Mark this item as returned?');">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                     <button type="submit" class="claim-return">Mark as Returned</button>
                 </form>
             </div>

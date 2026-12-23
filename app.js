@@ -4,6 +4,7 @@ require('dotenv').config();
 const crypto = require('node:crypto');
 const express = require('express');
 const session = require('express-session');
+const MySQLStore = require('express-mysql-session')(session);
 const db = require('./config/db');
 const bcrypt = require('bcrypt');
 const multer = require('multer');
@@ -52,15 +53,72 @@ app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static('public'));
 
+if (process.env.NODE_ENV === 'production') {
+    app.set('trust proxy', 1);
+}
+
+const sessionStore = process.env.NODE_ENV === 'test'
+    ? undefined
+    : new MySQLStore({
+        host: process.env.DB_HOST,
+        port: Number(process.env.DB_PORT || 3306),
+        user: process.env.DB_USER,
+        password: process.env.DB_PASSWORD,
+        database: process.env.DB_NAME,
+        ...(process.env.DB_SSL === 'true' ? { ssl: {} } : {})
+    });
+
 app.use(session({
+    store: sessionStore,
+    name: 'connect.sid',
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: {
         httpOnly: true,
-        sameSite: 'lax'
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production'
     }
 }));
+
+// Generate a CSRF token for each session.
+app.use((req, res, next) => {
+    if (!req.session.csrfToken) {
+        req.session.csrfToken = crypto.randomBytes(32).toString('hex');
+    }
+
+    res.locals.csrfToken = req.session.csrfToken;
+    next();
+});
+
+// Validate CSRF tokens on POST requests.
+// /report is handled separately because it uses multipart file uploads.
+app.use((req, res, next) => {
+    if (
+    req.method !== 'POST' ||
+    req.path === '/report' ||
+    /^\/items\/\d+\/edit$/.test(req.path)
+) {
+    return next();
+}
+
+    const submittedToken = req.body?._csrf;
+    const sessionToken = req.session.csrfToken;
+
+    if (
+        typeof submittedToken !== 'string' ||
+        typeof sessionToken !== 'string' ||
+        submittedToken.length !== sessionToken.length ||
+        !crypto.timingSafeEqual(
+            Buffer.from(submittedToken),
+            Buffer.from(sessionToken)
+        )
+    ) {
+        return res.status(403).send('Invalid or missing CSRF token.');
+    }
+
+    next();
+});
 
 app.get('/', (req, res) => {
     const statsSql = `
@@ -606,7 +664,8 @@ app.get('/report', requireLogin, (req, res) => {
     res.render('report', { error: '' });
 });
 
-app.post('/report', requireLogin, (req, res, next) => {
+
+app.post('/report', (req, res, next) => {
     upload.single('item_image')(req, res, (err) => {
         if (err) {
             return res.status(400).render('report', {
@@ -616,6 +675,23 @@ app.post('/report', requireLogin, (req, res, next) => {
 
         next();
     });
+}, requireLogin, (req, res, next) => {
+    const submittedToken = req.body?._csrf;
+    const sessionToken = req.session.csrfToken;
+
+    if (
+        typeof submittedToken !== 'string' ||
+        typeof sessionToken !== 'string' ||
+        submittedToken.length !== sessionToken.length ||
+        !crypto.timingSafeEqual(
+            Buffer.from(submittedToken),
+            Buffer.from(sessionToken)
+        )
+    ) {
+        return res.status(403).send('Invalid or missing CSRF token.');
+    }
+
+    next();
 }, (req, res) => {
     const itemName = (req.body.item_name || '').trim();
     const description = (req.body.description || '').trim();
@@ -807,6 +883,23 @@ app.post('/items/:id/edit', requireLogin, (req, res, next) => {
 
         next();
     });
+}, (req, res, next) => {
+    const submittedToken = req.body?._csrf;
+    const sessionToken = req.session.csrfToken;
+
+    if (
+        typeof submittedToken !== 'string' ||
+        typeof sessionToken !== 'string' ||
+        submittedToken.length !== sessionToken.length ||
+        !crypto.timingSafeEqual(
+            Buffer.from(submittedToken),
+            Buffer.from(sessionToken)
+        )
+    ) {
+        return res.status(403).send('Invalid or missing CSRF token.');
+    }
+
+    next();
 }, (req, res) => {
     const itemId = Number(req.params.id);
 
