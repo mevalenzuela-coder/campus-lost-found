@@ -65,9 +65,11 @@ const sessionStore = process.env.NODE_ENV === 'test'
         user: process.env.DB_USER,
         password: process.env.DB_PASSWORD,
         database: process.env.DB_NAME,
-        ...(process.env.DB_SSL === 'true' ? { ssl: {} } : {})
+        ssl: process.env.DB_SSL === 'true'
+            ? { minVersion: 'TLSv1.2' }
+            : undefined
     });
-
+    
 app.use(session({
     store: sessionStore,
     name: 'connect.sid',
