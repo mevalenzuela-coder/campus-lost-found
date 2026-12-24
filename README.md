@@ -115,3 +115,7 @@ For security, do not publish real passwords or private credentials in this READM
 ## AI Assistance Disclosure
 
 AI tools were used to assist with understanding instructions, troubleshooting errors, explaining code, and improving documentation. The team is responsible for reviewing, testing, and understanding the code and the final system.
+## Known Issues
+
+- Automated tests are not yet configured. Manual testing was performed to verify the implemented features.
+- When no image is uploaded, the system displays the default **"No Photo Uploaded"** placeholder instead of an item photo.
