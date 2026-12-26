@@ -117,5 +117,8 @@ For security, do not publish real passwords or private credentials in this READM
 AI tools were used to assist with understanding instructions, troubleshooting errors, explaining code, and improving documentation. The team is responsible for reviewing, testing, and understanding the code and the final system.
 ## Known Issues
 
-- Automated tests are not yet configured. Manual testing was performed to verify the implemented features.
-- When no image is uploaded, the system displays the default **"No Photo Uploaded"** placeholder instead of an item photo.
+-Automated tests are not yet configured. Manual testing was performed to verify the implemented features.
+- When no image is uploaded, the system displays the default "No Photo Uploaded" placeholder instead of an item photo.
+- Navigation may be confusing for first-time users who are unfamiliar with the system.
+- The "Report Item" page could be easier to locate from the navigation menu.
+- Some pages may load slowly depending on the user's internet connection.
